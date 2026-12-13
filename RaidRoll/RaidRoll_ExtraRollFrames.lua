@@ -107,21 +107,6 @@ function RR_ExtraFrame_Options()
 	RR_ApplyDarkBackdrop(RR_NAME_FRAME)
 	
 	
-	local RR_RollFrame_backdrop = {
-	  bgFile = "Interface\\Addons\\RaidRoll\\Images\\Teldrassil",  -- path to the background texture
-	  edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",  -- path to the border texture
-	  
-	  tile = false,    -- true to repeat the background texture to fill the frame, false to scale it
-	  tileSize = 32,  -- size (width or height) of the square repeating background tiles (in pixels)
-	  edgeSize = 20,  -- thickness of edge segments and square size of edge corners (in pixels)
-	  insets = {    -- distance from the edges of the frame to those of the background texture (in pixels)
-	    left = 4,
-	    right = 4,
-	    top = 4,
-	    bottom = 4
-	  }
-	}
-	
 	RR_ApplyDarkBackdrop(_G["RR_RollFrame"])
 --------------------------------------------------------------
 
