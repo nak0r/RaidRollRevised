@@ -747,7 +747,7 @@ RR_ApplyDarkBackdrop(RR_LOOT_FRAME)
 
 RR_LOOT_FRAME:SetFrameStrata("MEDIUM")
 RR_LOOT_FRAME:SetWidth(260) -- Set these to whatever height/width is needed 
-RR_LOOT_FRAME:SetHeight(290) -- Set these to whatever height/width is needed 
+RR_LOOT_FRAME:SetHeight(344) -- Set these to whatever height/width is needed
 	
 
 --RR_LOOT_FRAME:ClearAllPoints(); 
@@ -788,23 +788,34 @@ end
 	RR_Loot_String_WindowName:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -8);
 	RR_Loot_String_WindowName:SetJustifyH("LEFT")
 	RR_Loot_String_WindowName:SetText("Loot Tracker")
-	
+
+	-- Boss dropdown: jump to the most recent recorded loot for a boss
+	RR_Loot_BossLabel = Raid_Roll_Loot:CreateFontString("RR_Loot_BossLabel","ARTWORK","GameFontNormal");
+	RR_Loot_BossLabel:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -53);
+	RR_Loot_BossLabel:SetJustifyH("LEFT")
+	RR_Loot_BossLabel:SetText(RAIDROLL_LOCALE["Boss"])
+
+	RR_LootBossDropDown = CreateFrame("Frame", "RR_LootBossDropDown", RR_LOOT_FRAME, "UIDropDownMenuTemplate")
+	RR_LootBossDropDown:SetPoint("LEFT", RR_Loot_BossLabel, "RIGHT", -6, -3)
+	UIDropDownMenu_SetWidth(RR_LootBossDropDown, 175)
+	UIDropDownMenu_Initialize(RR_LootBossDropDown, RR_LootBossDropDown_Init)
+
 	RR_Loot_String_MobName = Raid_Roll_Loot:CreateFontString("Mob Name","ARTWORK","GameFontNormal");
-	RR_Loot_String_MobName:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -205);
+	RR_Loot_String_MobName:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -259);
 	RR_Loot_String_MobName:SetWidth(230)
 	RR_Loot_String_MobName:SetHeight(13)
 	RR_Loot_String_MobName:SetJustifyH("LEFT")
 	RR_Loot_String_MobName:SetText(RAIDROLL_LOCALE["Mob"])
 	
 	RR_Loot_String_LooterName = Raid_Roll_Loot:CreateFontString("Looter Name","ARTWORK","GameFontNormal");
-	RR_Loot_String_LooterName:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -218);
+	RR_Loot_String_LooterName:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -272);
 	RR_Loot_String_LooterName:SetWidth(230)
 	RR_Loot_String_LooterName:SetHeight(13)
 	RR_Loot_String_LooterName:SetJustifyH("LEFT")
 	RR_Loot_String_LooterName:SetText(RAIDROLL_LOCALE["Looter_Name"])
 	
 	RR_Loot_HowManyLoots = Raid_Roll_Loot:CreateFontString("RR_Loot_HowManyLoots" ,"ARTWORK","GameFontNormal");
-	RR_Loot_HowManyLoots:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -231);
+	RR_Loot_HowManyLoots:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 8, -285);
 	RR_Loot_HowManyLoots:SetWidth(230)
 	RR_Loot_HowManyLoots:SetHeight(13)
 	RR_Loot_HowManyLoots:SetJustifyH("Left")
@@ -938,7 +949,7 @@ end
 			local Btn = CreateFrame("Button", "RR_Loot_Announce_"..b.."_Button_"..i, RR_LOOT_FRAME, "UIPanelButtonTemplate")
 			Btn:SetHeight(18)
 			if b == 1 then
-				Btn:SetPoint("TopLEFT", RR_LOOT_FRAME, "TopLEFT", 59, -48 - ((i-1) * 45))
+				Btn:SetPoint("TopLEFT", RR_LOOT_FRAME, "TopLEFT", 59, -102 - ((i-1) * 45))
 			else
 				Btn:SetPoint("LEFT", _G["RR_Loot_Announce_"..(b-1).."_Button_"..i], "RIGHT", 1, 0)
 			end
@@ -965,8 +976,8 @@ end
 
  RaidRoll_Loot_Slider = CreateFrame("Slider", "RaidRoll_Loot_Slider_ID", RR_LOOT_FRAME, "OptionsSliderTemplate")
  RaidRoll_Loot_Slider:SetWidth(10)
- RaidRoll_Loot_Slider:SetHeight(RR_LOOT_FRAME:GetHeight() - 30 )
- RaidRoll_Loot_Slider:SetPoint('TOPRIGHT', -8, -25)
+ RaidRoll_Loot_Slider:SetHeight(RR_LOOT_FRAME:GetHeight() - 84 )
+ RaidRoll_Loot_Slider:SetPoint('TOPRIGHT', -8, -79)
  RaidRoll_Loot_Slider:SetOrientation('VERTICAL')
  
 
@@ -1007,14 +1018,14 @@ end)
 	-- Create frames which will be used for items
 	for i=1,4 do
 		RR_Loot_LootID_String_i = Raid_Roll_Loot:CreateFontString("RR_Loot_LootID_String"..i ,"ARTWORK","GameFontNormalSmall");
-		RR_Loot_LootID_String_i:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 1, 20 - (i*45));
+		RR_Loot_LootID_String_i:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 1, -34 - (i*45));
 		RR_Loot_LootID_String_i:SetJustifyH("CENTER")
 		RR_Loot_LootID_String_i:SetWidth(14); 
 		RR_Loot_LootID_String_i:SetText(i)
 		
 		-- Small font, up to two lines, clipped above the buttons underneath
 		RR_Loot_Name_String_i = Raid_Roll_Loot:CreateFontString("RR_Loot_Name_String"..i ,"ARTWORK","GameFontNormalSmall");
-		RR_Loot_Name_String_i:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 59, 20 - (i*45));
+		RR_Loot_Name_String_i:SetPoint("TOPLEFT",RR_LOOT_FRAME,"TOPLEFT", 59, -34 - (i*45));
 		RR_Loot_Name_String_i:SetJustifyH("LEFT")
 		RR_Loot_Name_String_i:SetJustifyV("TOP")
 		RR_Loot_Name_String_i:SetWidth(178);
@@ -1043,7 +1054,7 @@ end)
 		RR_LootIcon:SetWidth(40) -- Set these to whatever height/width is needed 
 		RR_LootIcon:SetHeight(40) -- Set these to whatever height/width is needed 
 		--RR_LootIcon:ClearAllPoints(); 
-		RR_LootIcon:SetPoint("TopLeft", "RR_LOOT_FRAME", "TopLeft", 16, 20 - (i*45))
+		RR_LootIcon:SetPoint("TopLeft", "RR_LOOT_FRAME", "TopLeft", 16, -34 - (i*45))
 		RR_LootIcon:SetBackdrop(rr_default_backdrop)
 		--RR_LootIcon:Show()
 		
@@ -1203,6 +1214,125 @@ function RR_ClearItems()
 	RR_Loot_Display_Refresh()
 end
 
+--	--	--	--	--	--	--	--	--	--	--	--
+--		BOSS DROPDOWN (LOOT WINDOW)
+--		One entry per distinct boss name in the
+--		recorded loot windows, in the order each
+--		boss was first recorded. Selecting a boss
+--		jumps to its most recent recorded window;
+--		a boss recorded more than once shows the
+--		count, e.g. "Lord Marrowgar (2)".
+--	--	--	--	--	--	--	--	--	--	--	--	--
+
+function RR_Loot_BossList()
+	local list, byName = {}, {}
+	local L = RaidRoll_DB and RaidRoll_DB["Loot"]
+	if L == nil then return list end
+
+	for n = 1, L["TOTAL WINDOWS"] or 0 do
+		local w = L[n]
+		if w ~= nil then
+			local name = w["MOB NAME"]
+			if name == nil or name == "" then name = "Unknown" end
+			local entry = byName[name]
+			if entry == nil then
+				entry = {name = name, first = n, last = n, count = 0}
+				byName[name] = entry
+				list[#list + 1] = entry
+			end
+			entry.last = n
+			entry.count = entry.count + 1
+		end
+	end
+
+	for i = 1, #list do
+		local entry = list[i]
+		if entry.count > 1 then
+			entry.label = entry.name .. " (" .. entry.count .. ")"
+		else
+			entry.label = entry.name
+		end
+	end
+
+	return list
+end
+
+function RR_Loot_LastWindowForBoss(name)
+	if name == nil then return nil end
+	local L = RaidRoll_DB and RaidRoll_DB["Loot"]
+	if L == nil then return nil end
+	for n = L["TOTAL WINDOWS"] or 0, 1, -1 do
+		local w = L[n]
+		local mobName = w ~= nil and w["MOB NAME"] or nil
+		if mobName == nil or mobName == "" then mobName = "Unknown" end
+		if w ~= nil and mobName == name then return n end
+	end
+	return nil
+end
+
+local function RR_Loot_CurrentBossName()
+	local L = RaidRoll_DB and RaidRoll_DB["Loot"]
+	if L == nil then return nil end
+	local current = L["CURRENT WINDOW"]
+	local w = current ~= nil and L[current] or nil
+	if w == nil then return nil end
+	local name = w["MOB NAME"]
+	if name == nil or name == "" then return "Unknown" end
+	return name
+end
+
+function RR_LootBossDropDown_Init()
+	local current = RR_Loot_CurrentBossName()
+	local list = RR_Loot_BossList()
+	for i = 1, #list do
+		local entry = list[i]
+		local info = UIDropDownMenu_CreateInfo()
+		info.text = entry.label
+		info.value = entry.name
+		info.checked = (entry.name == current)
+		info.tooltipTitle = entry.name
+		info.func = RR_LootBossDropDown_OnClick
+		UIDropDownMenu_AddButton(info)
+	end
+end
+
+function RR_LootBossDropDown_OnClick(self)
+	local window = RR_Loot_LastWindowForBoss(self.value)
+	if window ~= nil then
+		RR_Loot_GotoWindow(window)
+	else
+		RR_LootBossDropDown_Refresh()
+	end
+end
+
+function RR_LootBossDropDown_Refresh()
+	if RR_LootBossDropDown == nil then return end
+
+	local list = RR_Loot_BossList()
+	local current = RR_Loot_CurrentBossName()
+
+	UIDropDownMenu_SetSelectedValue(RR_LootBossDropDown, current)
+
+	local button = _G[RR_LootBossDropDown:GetName() .. "Button"]
+	if #list == 0 then
+		UIDropDownMenu_SetText(RR_LootBossDropDown, RAIDROLL_LOCALE["No_Boss_Recorded"])
+		if button ~= nil then button:Disable() end
+		return
+	end
+
+	if button ~= nil then button:Enable() end
+
+	for i = 1, #list do
+		if list[i].name == current then
+			UIDropDownMenu_SetText(RR_LootBossDropDown, list[i].label)
+			return
+		end
+	end
+
+	UIDropDownMenu_SetText(RR_LootBossDropDown, RAIDROLL_LOCALE["Select_Boss"])
+	UIDropDownMenu_SetSelectedValue(RR_LootBossDropDown, nil)
+end
+
 function RR_Loot_GotoWindow(WhichWindow)
 
 	if RaidRoll_DB["Loot"]["TOTAL WINDOWS"] ~= 0 then
@@ -1218,6 +1348,9 @@ function RR_Loot_GotoWindow(WhichWindow)
 			end
 		elseif WhichWindow == "Last" then
 			RaidRoll_DB["Loot"]["CURRENT WINDOW"] = RaidRoll_DB["Loot"]["TOTAL WINDOWS"]
+		elseif type(WhichWindow) == "number" and WhichWindow >= 1 and WhichWindow <= RaidRoll_DB["Loot"]["TOTAL WINDOWS"] then
+			-- Jump straight to a recorded window (used by the boss dropdown)
+			RaidRoll_DB["Loot"]["CURRENT WINDOW"] = WhichWindow
 		end
 	end
 	RaidRoll_Loot_Slider:SetValue(1)
@@ -1281,6 +1414,7 @@ end
 function RR_Loot_Display_Refresh()
 	RR_Loot_Display_Refresh_Rows()
 	RR_Loot_UpdateRollTimeVisibility()
+	if RR_LootBossDropDown_Refresh then RR_LootBossDropDown_Refresh() end
 end
 
 function RR_Loot_Display_Refresh_Rows()
